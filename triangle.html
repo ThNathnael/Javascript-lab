@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Triangle</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8efff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 80px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #5145a5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #352b7a;
+        }
+
+        pre {
+            text-align: left;
+            display: inline-block;
+            color: #5145a5;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Star Triangle</h2>
+
+        <label for="rows">Rows:</label>
+        <input type="number" id="rows" min="1" placeholder="4">
+
+        <button onclick="drawTriangle()">Draw</button>
+
+        <pre id="result"></pre>
+    </div>
+
+    <script>
+        function drawTriangle() {
+
+            const rows = Number(document.getElementById("rows").value);
+            const result = document.getElementById("result");
+
+            if (!Number.isInteger(rows) || rows < 1) {
+                result.textContent = "Please enter a valid number of rows.";
+                return;
+            }
+
+            let triangle = "";
+
+            for (let i = 1; i <= rows; i++) {
+
+                for (let j = 1; j <= i; j++) {
+                    triangle += "*";
+                }
+
+                triangle += "\n";
+            }
+
+            result.textContent = triangle;
+        }
+    </script>
+
+</body>
+</html>

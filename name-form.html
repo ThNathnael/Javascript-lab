@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Form</title>
+</head>
+<body>
+    <form id="name-form">
+        <label>First name:</label>
+        <input id="first-name" type="text">
+
+        <br><br>
+
+        <label>Last name:</label>
+        <input id="last-name" type="text">
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        const first = document.getElementById('first-name');
+        const last = document.getElementById('last-name');
+        const result = document.getElementById('result');
+
+        document.getElementById('name-form')
+        .addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const firstName = first.value;
+            const lastName = last.value;
+
+            result.textContent = 'Hello, ' + firstName + ' ' + lastName;
+        });
+    </script>
+</body>
+</html>

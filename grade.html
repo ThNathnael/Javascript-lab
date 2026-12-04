@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #202b3d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #40516a;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Grade Calculator</h2>
+
+        <label>Student Name:</label>
+        <br>
+        <input type="text" id="studentName"
+               placeholder="Enter student name">
+
+        <br>
+
+        <label>Student Mark:</label>
+        <br>
+        <input type="number" id="studentMark"
+               placeholder="Enter mark">
+
+        <br><br>
+
+        <button onclick="getGrade()">Get Grade</button>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+
+        function getGrade() {
+
+            // Get the student's name and mark
+            let name = document.getElementById("studentName").value;
+            let mark = Number(document.getElementById("studentMark").value);
+
+            let grade;
+
+            // Check whether the inputs are valid
+            if (name.trim() === "" ||
+                document.getElementById("studentMark").value === "") {
+
+                document.getElementById("result").textContent =
+                    "Please enter both name and mark.";
+                return;
+            }
+
+            // Check whether mark is between 0 and 100
+            if (mark < 0 || mark > 100) {
+
+                document.getElementById("result").textContent =
+                    "Invalid mark! Enter a mark between 0 and 100.";
+
+                return;
+            }
+
+            // Calculate the grade
+            if (mark >= 90) {
+                grade = "A";
+            }
+            else if (mark >= 80) {
+                grade = "B";
+            }
+            else if (mark >= 70) {
+                grade = "C";
+            }
+            else if (mark >= 60) {
+                grade = "D";
+            }
+            else {
+                grade = "F";
+            }
+
+            // Display the result
+            document.getElementById("result").textContent =
+                name + ": " + mark + " → " + grade;
+
+        }
+
+    </script>
+
+</body>
+</html>

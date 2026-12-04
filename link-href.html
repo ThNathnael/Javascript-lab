@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Link Href</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        a {
+            color: blue;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Read Link Href</h2>
+
+    <!-- Create a link and give it an ID -->
+    <a id="myLink" href="https://act.edu.et/">
+        Visit our college
+    </a>
+
+    <!-- Button to show the href -->
+    <button onclick="showHref()">Show href</button>
+
+    <!-- Display the result -->
+    <p id="result"></p>
+
+    <script>
+        function showHref() {
+
+            // Get the link using its ID
+            let link = document.getElementById("myLink");
+
+            // Get the href attribute
+            let address = link.getAttribute("href");
+
+            // Display the address on the page
+            document.getElementById("result").textContent = address;
+        }
+    </script>
+
+</body>
+</html>
